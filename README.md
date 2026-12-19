@@ -1,125 +1,147 @@
-![AIDEPlus](https://socialify.git.ci/AndroidIDE-CN/AIDE-Plus/image?description=1&font=KoHo&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FAndroidIDE-CN%2FAIDE-Plus%2Frefs%2Fheads%2F2.3%2F.idea%2Ficon.svg&name=1&owner=1&pattern=Circuit+Board&pulls=1&stargazers=1&theme=Auto)
+<p align="center">
+  <img src="assets/icon.png" width="96" alt="AIDE+ 图标">
+</p>
 
-# 重要公告：仓库闭源说明
+<h1 align="center">AIDE+</h1>
 
-我们痛心地发现，部分个人/组织在未遵守 AGPLv3 开源协议的情况下使用了本仓库代码，并**通过虚拟机保护(VMP)等技术手段加固DEX文件**以规避源代码公开义务。  
-此行为严重违反了开源精神与协议法律约束，伤害了社区信任。
+<p align="center">在 Android 手机和平板上编写、构建、调试应用的开发环境</p>
 
-作者创建本项目的初心，是希望构建一个**自由开放**的环境：
-- 允许所有开发者自由查看、修改和学习代码
-- 通过开源协作推动项目创新
-- 践行 AGPLv3 协议要求的"开放共享"原则
+<p align="center">
+  <a href="https://github.com/AndroidIDE-CN/AIDE-Plus/releases/latest"><img src="https://img.shields.io/github/v/release/AndroidIDE-CN/AIDE-Plus?include_prereleases&label=release" alt="最新版本"></a>
+  <a href="https://github.com/AndroidIDE-CN/AIDE-Plus/releases"><img src="https://img.shields.io/github/downloads/AndroidIDE-CN/AIDE-Plus/total" alt="下载次数"></a>
+  <a href="https://github.com/AndroidIDE-CN/AIDE-Plus"><img src="https://img.shields.io/github/stars/AndroidIDE-CN/AIDE-Plus?style=flat" alt="Star 数"></a>
+  <img src="https://img.shields.io/badge/Android-8.0%2B%20%C2%B7%20arm64-3DDC84" alt="Android 8.0 及以上，arm64">
+</p>
 
-鉴于持续发生的**违规使用**和**使用VMP等技术规避协议**的行为，我们不得不做出艰难决定：
-1. **即刻闭源**：本仓库不再公开源代码
-2. **仅发布版本**：仓库仅用于发布编译后的APK
+<p align="center"><b>简体中文</b> · <a href="README_en.md">English</a></p>
 
-任何基于**历史 AGPL 版本**的衍生作品，**必须**：
-1. 完全公开修改后的源代码
-2. 明确声明代码来源
-3. 保持相同的 AGPLv3 协议
+<p align="center">
+  <a href="https://github.com/AndroidIDE-CN/AIDE-Plus/releases/latest">下载</a> ·
+  <a href="https://aide.eu.org/">官网</a> ·
+  <a href="https://androidide-cn.github.io/plus.androidide.cn/">使用文档</a> ·
+  <a href="https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins">插件</a> ·
+  <a href="https://github.com/AndroidIDE-CN/AIDE-Plus/issues">反馈问题</a>
+</p>
 
----
+AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，直接运行在手机和平板上，不需要电脑。打开一个 Gradle 项目，编辑 Java、Kotlin 或 C/C++ 代码，点运行，就能在本机构建并安装 APK。它也能打开 Python、Node.js、Go、Rust、PHP、Dart / Flutter 项目，并在内置的 Linux 环境里运行。
 
-# Important Notice: Repository Going Closed-Source
+本仓库用来发布安装包和收集反馈，不包含源代码，原因见[关于源代码](#关于源代码)。
 
-We regret to discover that certain individuals/organizations have used this repository's code in violation of the AGPLv3 license, **employing Virtual Machine Protection (VMP) and other advanced techniques to fortify DEXes** and circumvent source code disclosure obligations.  
-This constitutes a severe breach of open-source principles and legal agreements, damaging community trust.
+## 下载安装
 
-The author's vision for this project was to create a **free and open** environment:
-- Allow all developers to freely view, modify, and learn from the code
-- Drive innovation through open-source collaboration
-- Uphold the "share-alike" principle required by AGPLv3
+设备要求：Android 8.0 及以上，arm64-v8a 处理器。
 
-Due to persistent **license violations** and **technical circumvention using VMP**, we must make this difficult decision:
-1. **Immediate Closed-Sourcing**: Source code will no longer be publicly available
-2. **Release-Only Repository**: This repo will only host compiled APK releases
+到[官网](https://aide.eu.org/)或 [Releases](https://github.com/AndroidIDE-CN/AIDE-Plus/releases/latest) 下载。每个版本有三个安装包，功能相同，只是包名不同，可以同时安装：
 
-Any derivative works based on **historical AGPL versions MUST**:
-1. Fully disclose modified source code
-2. Clearly attribute the original codebase
-3. Maintain the same AGPLv3 license
+| 文件名结尾 | 说明 |
+|---|---|
+| `io.github.zeroaicy.aide.apk` | **推荐**，一般只需要这一个 |
+| `io.github.zeroaicy.aide.beta.apk` | 应用名为“AIDE+(Beta)”，适合先试新版本 |
+| `io.github.zeroaicy.aide1.apk` | 共存版，适合再装一份 |
 
----
+首次启动按向导授予权限、安装构建工具，然后在首页新建项目、打开本地项目或克隆 Git 仓库。以后可以在应用内检查更新，下载后会自动校验安装包。
 
-# AIDE-Plus
+> [!NOTE]
+> 目前发布的都是 alpha 版本，更新较快。重要项目请用 Git 或应用内的项目备份另存一份。
 
-## 🪪 仓库信息
-[![GitHub contributors](https://img.shields.io/github/contributors/AndroidIDE-CN/AIDE-Plus)](https://github.com/AndroidIDE-CN/AIDE-Plus/graphs/contributors)
-[![GitHub last commit](https://img.shields.io/github/last-commit/AndroidIDE-CN/AIDE-Plus)](https://github.com/AndroidIDE-CN/AIDE-Plus/commits/)
-[![Repository Size](https://img.shields.io/github/repo-size/AndroidIDE-CN/AIDE-Plus)](https://github.com/AndroidIDE-CN/AIDE-Plus)
-[![GitHub Release](https://img.shields.io/github/v/release/AndroidIDE-CN/AIDE-Plus)](https://github.com/AndroidIDE-CN/AIDE-Plus/releases)
-[![Total downloads](https://img.shields.io/github/downloads/AndroidIDE-CN/AIDE-Plus/total)](https://github.com/AndroidIDE-CN/AIDE-Plus/releases)
+<details>
+<summary>手动校验安装包</summary>
 
-## 📝 已实现功能
-- [x] 构建服务优化和重写
-- [x] aapt更替为aapt2
-- [x] dx更替为D8
-- [x] 一些Java8语法的实现(默认语法分析)
-- [x] 一些Java9语法的实现(默认语法分析)
-- [x] 一些Java11语法的实现(默认语法分析)
-- [x] Java23编译(通过ecj实现，需要设置开启)
-- [x] Java高版本格式化(通过ecj实现，需要设置开启)
-- [x] 自定义class解析器，以实现高版本的class特性
-- [x] 实现了`runtimeOnly`，`compileOnly`，`libgdxNatives`
-- [x] 重写Gradle解析器
-- [x] 新的Maven下载器(bom已支持)
-- [x] 应用冷启动优化
-- [x] 添加更多语法高亮
-- [x] 使用D8进行混淆
-- [x] AIDE默认框架替换为Androidx
-- [x] 还原了部分AIDE的dex混淆
-- [x] 代码自定义颜色
-- [x] ViewBinding支持
-- [x] DateBinding支持
-- [x] 清单合并工具更新
-- [x] 修复静默安装和支持更多安装器(shizuku)
-- [x] 新UI的实现
-- [x] 修复了补全和高亮丢失问题
-- [x] 修复了创建签名的问题
-- [x] ApkSign支持了的v1-v3签名
-- [x] 新增一些基础的语法补全
-- [x] 修复软件内的git问题
-- [x] apk资源对齐
-- [x] Java项目支持安卓api
-- [x] Lambda实现 (ecj) [fbf450d](https://github.com/AndroidIDE-CN/AIDE-Plus/commit/fbf450dba15ccaf51a7a6dd77db300d50551e98b)
-- [x] 支持cmake构建 [e702347](https://github.com/AndroidIDE-CN/AIDE-Plus/commit/e702347df0c10b718df5aeb4798402802334e310)
-- [x] Xml补全修改逻辑 [0ecb637](https://github.com/AndroidIDE-CN/AIDE-Plus/commit/f7960418b9326231d55726514f10385396e9e8b6)
-- [x] 支持 exclude (exclude group: "xxx", module: "xxx")
+- 文件的 SHA-256 见每个版本附件里的 `SHA256SUMS.txt`。
+- 官方签名证书的 SHA-256：`2e2218dc354cb98ef76aca5e381fba23a53dd8d031fc79b7ff53059c93bac342`
 
-### 🏗️ 计划实现
-- [ ] 更多补全 (Lsp)
-- [ ] Apks/AAB的生成(未添加)
-- [ ] 清单文件编辑
-- [ ] 矢量图获取
-- [ ] 重写布局可视化
+</details>
 
+## 主要功能
 
-## 🌠 相关资源
-- [AIDE-Ndk-Install](https://github.com/ZeroAicy/AIDE-Ndk-Install) NDK安装器
-- [AIDE-Repair](https://github.com/ZeroAicy/AIDE-Repair) 反混淆
+### 编辑与预览
 
-# 📬️ 相关信息
-- QQ群
-  * [487145957](https://qm.qq.com/q/W0WJq5qne2)
-  * [1002980489](https://qm.qq.com/q/W0WJq5qne2) 
-- [QQ频道](https://pd.qq.com/s/auq589py2)
-- [网站](https://plus.androidide.cn)
+- 语法高亮、代码折叠、粘性滚动、括号配对、书签、本地历史和软换行，几十 MB 的文件也能打开。
+- 符号栏、快捷工具栏和快捷键都可以自定义。
+- 布局 XML 可以实时预览，也可以用可视化设计器编辑；Jetpack Compose、Markdown、HTML 和矢量图可以直接预览。
+- 在平板等大屏上，代码与预览可以左右分屏。
 
-# 🏅 特别感谢
-> [!TIP]
-> 如果没有看到您或者您的项目可以联系我们添加上去
-### 😎 项目相关
-- [@墨凡尘轩](https://github.com/ZeroAicy) 项目创始人
-- [@烂泥扶上墙](https://github.com/eirv) 项目合作者
-- [@原罪](https://github.com/neu233) 项目合作者
-- [@0047ol](https://github.com/0047ol) 项目合作者
-- [@梔锿-雨桐](https://iyutong.cn) 项目合作者
-- [@hujiayucc](https://github.com/hujiayucc) 项目合作者
-- [@dev-bz](https://github.com/dev-bz) (不知者来此) 提供了帮助
-### 🐱 开源集成
-- [AndroidIDE](https://github.com/AndroidIDEOfficial/AndroidIDE) 借鉴了部分代码
-- [CodeAssist](https://github.com/tyron12233/CodeAssist) 借鉴了部分代码
-- [Termux-app](https://github.com/termux/termux-app) 集成到软件内部
-- [AIDE-Pro](https://github.com/AndroidIDE-CN/) 借鉴UI
+### 代码分析
 
+- Java 与 Kotlin：补全、实时错误、快速修复、参数提示和格式化。
+- 跳转、查找用法和重命名在 Java 与 Kotlin 之间互通；还有查找实现、调用层次、移动类、修改签名、内联方法等。
+- XML、Gradle、AIDL、CMake、C/C++ 也有补全、错误检查或跳转。
+- Python、TypeScript / JavaScript、Go、Rust、PHP、Dart / Flutter、Swift、Lua 的语言服务由官方插件提供。
+
+### 构建
+
+- 读取 Groovy 与 Kotlin DSL 的 Gradle 项目，支持版本目录、多模块、构建变体、Maven 依赖和依赖树。
+- 使用 aapt2 与 D8 / R8，支持 Java / Kotlin 混编、KSP、注解处理器、ViewBinding、DataBinding、Jetpack Compose 和核心库脱糖。
+- 支持 CMake 与 ndk-build；NDK（r17 至 r31）、CMake、SDK 构建工具和 LLVM 可在工具链管理里下载。
+- 可以生成 APK、AAR 和 JAR，安装 Android App Bundle 插件后还能生成 AAB。
+
+> [!NOTE]
+> AIDE+ 用自己的构建流程编译 Gradle 项目，不运行 Gradle 插件，遇到不会执行的插件会提示。需要完整的 Gradle 时，可以改为在内置的 Linux 环境里执行 Gradle 任务。
+
+### 调试与日志
+
+- 断点调试：Android 9 及以上可以调试任意可调试变体，支持条件断点、异常断点、单步、查看和修改变量、计算表达式。
+- LogCat：有浏览器页和悬浮窗两种形式，可经 root、Shizuku 或应用自身的日志通道读取，支持 Android Studio 的筛选写法。
+
+### 终端与 Linux 环境
+
+- 内置终端可以使用系统 Shell、Termux 环境，以及 Ubuntu、Debian、Arch Linux，不需要 root。
+- 脚本项目点运行就会在所选环境里执行，缺少依赖时先安装。
+
+### AI 助手
+
+- 可接入 OpenAI 兼容、OpenAI Responses、Anthropic 和 Gemini 接口，需要自备接口地址和密钥。
+- 能读取、搜索和修改当前项目，修改前显示差异，改动可以撤回；写入和执行命令默认先征得同意。
+- 支持技能、远程 MCP、子代理和长期记忆。AIDE+ 也可以作为本机 MCP 服务，供 Claude Code、Codex 等客户端使用。
+
+### 插件与工具
+
+- 支持用 Java 或 Lua 编写插件，可以添加项目模板、构建步骤、预览、语言支持、编辑器动作和 AI 工具。
+- 官方插件包括各语言的语言服务、App Bundle、libGDX 预览、radare2、PDF / SQLite / 音视频预览，以及 StringFog、BlackObfuscator、DexVMP、DPT Shell 等应用保护工具。
+- 另有 Git 管理、APK 分析、反编译、资源与多语言管理、图标库、Java 转 Kotlin 等工具。
+
+界面语言：简体中文、English、Deutsch、Português、Português (Brasil)。
+
+## 相关仓库
+
+| 仓库 | 内容 |
+|---|---|
+| [AIDE-Plus-Plugins](https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins) | 官方与社区插件、插件开发文档和示例 |
+| [AIDE-Plus-Translations](https://github.com/AndroidIDE-CN/AIDE-Plus-Translations) | 界面翻译，欢迎补充新的语言 |
+| [AIDE-Plus-NDK](https://github.com/AndroidIDE-CN/AIDE-Plus-NDK)、[CMake](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake)、[SDK](https://github.com/AndroidIDE-CN/AIDE-Plus-SDK)、[LLVM](https://github.com/AndroidIDE-CN/AIDE-Plus-LLVM)、[Tools](https://github.com/AndroidIDE-CN/AIDE-Plus-Tools) | 应用内下载的 arm64 原生工具链与组件 |
+| [plus.androidide.cn](https://github.com/AndroidIDE-CN/plus.androidide.cn) | 使用文档（[在线阅读](https://androidide-cn.github.io/plus.androidide.cn/)） |
+
+## 反馈与交流
+
+- 问题和建议请提交到 [Issues](https://github.com/AndroidIDE-CN/AIDE-Plus/issues)，并写明 AIDE+ 版本、设备型号、Android 版本和复现步骤。
+- 使用上的讨论可以到 [Discussions](https://github.com/AndroidIDE-CN/AIDE-Plus/discussions)。
+- QQ 群：487145957、1002980489（[加群链接](https://qm.qq.com/q/W0WJq5qne2)）
+- [QQ 频道](https://pd.qq.com/s/auq589py2)
+
+## 关于源代码
+
+本项目曾以 AGPLv3 协议开源，希望大家能自由查看、修改和学习代码。后来有个人和组织在未遵守协议的情况下使用本仓库的代码，并用虚拟机保护（VMP）等手段加固 DEX，以规避公开源代码的义务。因此源代码不再公开，本仓库只发布编译后的 APK。
+
+任何基于历史 AGPL 版本的衍生作品，仍然必须：
+
+1. 完全公开修改后的源代码；
+2. 明确声明代码来源；
+3. 保持相同的 AGPLv3 协议。
+
+## 致谢
+
+### 项目成员
+
+- [墨凡尘轩](https://github.com/ZeroAicy)：项目创始人
+- [烂泥扶上墙](https://github.com/eirv)、[原罪](https://github.com/greglee0)、[0047ol](https://github.com/0047ol)、[梔锿-雨桐](https://iyutong.cn)、[hujiayucc](https://github.com/hujiayucc)、[yzjdev](https://github.com/yzjdev)、[myfz-2002](https://github.com/myfz-2002)：项目合作者
+- [不知者来此](https://github.com/dev-bz)：提供了帮助
+
+### 开源项目
+
+AIDE+ 集成或参考了许多开源项目，主要有：
+
+- 集成：[Termux](https://github.com/termux/termux-app)、[uProot](https://github.com/wahyuzero/uproot)、[PRoot](https://github.com/termux/proot)、[Cortex](https://github.com/ssfuisu/cortex)、[LayoutDesigner](https://github.com/kkaHeng/LayoutDesigner)、[ARSCLib](https://github.com/REAndroid/ARSCLib)、[dex2jar](https://github.com/pxb1988/dex2jar)、[tree-sitter](https://github.com/tree-sitter/tree-sitter)、[AboutLibraries](https://github.com/mikepenz/AboutLibraries)
+- 官方插件使用：[StringFog](https://github.com/MegatronKing/StringFog)、[BlackObfuscator](https://github.com/CodingGay/BlackObfuscator)、[nmmp](https://github.com/maoabc/nmmp)、[dpt-shell](https://github.com/luoyesiqiu/dpt-shell)、[Vineflower](https://github.com/Vineflower/vineflower)、[radare2](https://github.com/radareorg/radare2)
+- 借鉴或参考：[AndroidIDE](https://github.com/AndroidIDEOfficial/AndroidIDE)、[CodeAssist](https://github.com/tyron12233/CodeAssist)、AIDE Pro、[MaterialKolor](https://github.com/jordond/MaterialKolor)、[multi-file-kotlin-converter-plugin](https://github.com/PandoraMedia/multi-file-kotlin-converter-plugin)、[j2k-vscode](https://github.com/Kotlin/j2k-vscode)、[r2droid](https://github.com/wsdx233/r2droid)、[linuxdeploy](https://github.com/meefik/linuxdeploy)、[Xed-Editor](https://github.com/Xed-Editor/Xed-Editor)、[Android Code Studio](https://github.com/AndroidCSOfficial/android-code-studio)
+
+完整的第三方许可清单见应用内的“设置 › 关于 › 第三方许可”。如果这里漏了你或你的项目，请联系我们补上。
