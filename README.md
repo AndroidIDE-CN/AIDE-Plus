@@ -27,6 +27,23 @@ AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，直接运行在手机�
 
 本仓库用来发布安装包和收集反馈，不包含源代码，原因见[关于源代码](#关于源代码)。
 
+## 界面预览
+
+| 从模板新建项目 | 编辑 Java 代码 | 预览并添加图标 |
+|:---:|:---:|:---:|
+| <a href="assets/screenshots/templates.png"><img src="assets/screenshots/templates.png" width="240" alt="按类别浏览或搜索 Android 项目模板"></a> | <a href="assets/screenshots/editor.png"><img src="assets/screenshots/editor.png" width="240" alt="深色编辑器中的语法高亮和缩进参考线"></a> | <a href="assets/screenshots/icons.png"><img src="assets/screenshots/icons.png" width="240" alt="在图标库搜索 home，预览 Material Symbols 并添加到项目"></a> |
+
+点图可查看原图，界面可能随版本变化。
+
+<details>
+<summary>平板横屏：代码编辑器与快捷工具栏</summary>
+
+![平板横屏编辑 WeatherNotes.java，顶部显示搜索和导航工具](assets/screenshots/tablet.png)
+
+</details>
+
+**处理项目图片**：在文件列表中点开图片即可预览。若错误列表提示图片后缀与内容不符，可以改后缀保留原图，也可以在支持转换时保留文件名、重新编码图片。改后缀后，记得更新代码或网页里写死的文件名。
+
 ## 下载安装
 
 设备要求：Android 8.0 及以上，arm64-v8a 处理器。

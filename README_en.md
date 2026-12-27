@@ -27,6 +27,23 @@ AIDE+ is an Android IDE that continues the development of AIDE. It runs directly
 
 This repository hosts the releases and collects feedback. It does not contain the source code; see [About the source code](#about-the-source-code).
 
+## Screenshots
+
+| Start from a template | Edit Java code | Preview and add icons |
+|:---:|:---:|:---:|
+| <a href="assets/screenshots/templates.png"><img src="assets/screenshots/templates.png" width="240" alt="Android project templates with search and category filters"></a> | <a href="assets/screenshots/editor.png"><img src="assets/screenshots/editor.png" width="240" alt="Java syntax highlighting and indentation guides in the dark editor"></a> | <a href="assets/screenshots/icons.png"><img src="assets/screenshots/icons.png" width="240" alt="Preview a Material Symbols search result for home and add it to the project"></a> |
+
+Select an image to view it at full size. The interface may vary by version.
+
+<details>
+<summary>Tablet in landscape: code editor and shortcut toolbar</summary>
+
+![Editing WeatherNotes.java on a tablet with search and navigation tools above the code](assets/screenshots/tablet.png)
+
+</details>
+
+**Working with images:** Tap an image in the file list to preview it. If the error list reports a format mismatch, rename the extension to keep the original image data, or convert the image when supported to keep the filename. After renaming, update any references that include the old extension.
+
 ## Download
 
 Requirements: Android 8.0 or later on an arm64-v8a device.
