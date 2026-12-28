@@ -29,18 +29,23 @@ This repository hosts the releases and collects feedback. It does not contain th
 
 ## Screenshots
 
-| Start from a template | Edit Java code | Preview and add icons |
+| Home and recent projects | Start from a template | Edit code |
 |:---:|:---:|:---:|
-| <a href="assets/screenshots/templates.png"><img src="assets/screenshots/templates.png" width="240" alt="Android project templates with search and category filters"></a> | <a href="assets/screenshots/editor.png"><img src="assets/screenshots/editor.png" width="240" alt="Java syntax highlighting and indentation guides in the dark editor"></a> | <a href="assets/screenshots/icons.png"><img src="assets/screenshots/icons.png" width="240" alt="Preview a Material Symbols search result for home and add it to the project"></a> |
+| <a href="assets/screenshots/home.png"><img src="assets/screenshots/home.png" width="240" alt="Home and recent projects"></a> | <a href="assets/screenshots/templates.png"><img src="assets/screenshots/templates.png" width="240" alt="Start from a template"></a> | <a href="assets/screenshots/editor.png"><img src="assets/screenshots/editor.png" width="240" alt="Edit code"></a> |
+
+| Preview a layout | Visual layout designer | Built-in terminal |
+|:---:|:---:|:---:|
+| <a href="assets/screenshots/preview.png"><img src="assets/screenshots/preview.png" width="240" alt="Preview a layout"></a> | <a href="assets/screenshots/designer.png"><img src="assets/screenshots/designer.png" width="240" alt="Visual layout designer"></a> | <a href="assets/screenshots/terminal.png"><img src="assets/screenshots/terminal.png" width="240" alt="Built-in terminal"></a> |
+
+| Plugin repository | Toolchain manager | Icon library |
+|:---:|:---:|:---:|
+| <a href="assets/screenshots/plugins.png"><img src="assets/screenshots/plugins.png" width="240" alt="Plugin repository"></a> | <a href="assets/screenshots/toolchain.png"><img src="assets/screenshots/toolchain.png" width="240" alt="Toolchain manager"></a> | <a href="assets/screenshots/icons.png"><img src="assets/screenshots/icons.png" width="240" alt="Icon library"></a> |
 
 Select an image to view it at full size. The interface may vary by version.
 
-<details>
-<summary>Tablet in landscape: code editor and shortcut toolbar</summary>
+Tablet in landscape:
 
-![Editing WeatherNotes.java on a tablet with search and navigation tools above the code](assets/screenshots/tablet.png)
-
-</details>
+![The editor on a tablet in landscape](assets/screenshots/tablet.png)
 
 **Working with images:** Tap an image in the file list to preview it. If the error list reports a format mismatch, rename the extension to keep the original image data, or convert the image when supported to keep the filename. After renaming, update any references that include the old extension.
 
@@ -74,14 +79,16 @@ On first start, a setup guide asks for permissions and installs the build tools.
 ### Editing and preview
 
 - Syntax highlighting, code folding, sticky scroll, bracket matching, bookmarks, local history and soft wrap. Files of tens of megabytes can be opened.
-- The symbol bar, quick toolbar and keyboard shortcuts are customizable.
-- Layout XML has a live preview and a visual designer. Jetpack Compose, Markdown, HTML and vector drawables can be previewed directly.
-- On tablets and other large screens, code and preview can be shown side by side.
+- The quick toolbar above the editor, the symbol bar and keyboard shortcuts are customizable. Common editing shortcuts work with a hardware keyboard.
+- Smart indentation follows the syntax of Python, Lua, Go, Rust, TypeScript, shell and other languages. External tools such as Ruff, Prettier and StyLua can format code.
+- Layout XML has a live preview and a visual designer. Jetpack Compose, SwiftUI, Markdown, HTML and vector drawables have previews too. The icons at the top right of the editor switch between code and preview.
+- On tablets and other large screens the interface adapts to the window size, and code and preview can be shown side by side.
 
 ### Code intelligence
 
-- Java and Kotlin: completion, live errors, quick fixes, parameter info and formatting.
-- Navigation, find usages and rename work across Java and Kotlin. Find implementations, call hierarchy, move class, change signature and inline method are also available.
+- Java and Kotlin: completion, live errors, quick fixes, parameter info, inlay hints and formatting.
+- Navigation, find usages and rename work across Java and Kotlin. Find implementations, call hierarchy, type hierarchy, move class, change signature and inline method are also available.
+- Search and Go to finds files, classes and symbols by name, and text in the project.
 - Completion, error checking or navigation for XML, Gradle, AIDL, CMake and C/C++.
 - Official plugins add language servers for Python, TypeScript / JavaScript, Go, Rust, PHP, Dart / Flutter, Swift and Lua.
 
@@ -89,35 +96,48 @@ On first start, a setup guide asks for permissions and installs the build tools.
 
 - Reads Gradle projects in Groovy and Kotlin DSL, with version catalogs, multiple modules, build variants, Maven dependencies and a dependency tree.
 - Uses aapt2 and D8 / R8, and supports mixed Java / Kotlin, KSP, annotation processors, ViewBinding, DataBinding, Jetpack Compose and core library desugaring.
-- Supports CMake and ndk-build. The toolchain manager downloads the NDK (r17 to r31), CMake, SDK build tools and LLVM.
+- Supports CMake and ndk-build. The toolchain manager downloads the NDK (r17 to r31, with an optional OLLVM plugin), CMake, SDK build tools and LLVM.
 - Produces APK, AAR and JAR files, and AAB files with the Android App Bundle plugin.
+- Builds continue in the background with progress in a notification. The download manager can pause, resume and retry downloads.
 
 > [!NOTE]
 > AIDE+ compiles Gradle projects with its own build pipeline. It does not run Gradle plugins and tells you about the ones it skips. When you need full Gradle, you can run Gradle tasks in the built-in Linux environment instead.
 
 ### Debugging and logs
 
-- Breakpoint debugging: on Android 9 or later, any debuggable variant can be debugged, with conditional and exception breakpoints, stepping, viewing and changing variables, and expression evaluation.
-- Logcat: available as a browser page and a floating window. It reads logs through root, Shizuku or the app's own log channel and accepts Android Studio filter syntax.
+- Breakpoint debugging: on Android 9 or later, any debuggable variant can be debugged, in Java and Kotlin, with conditional and exception breakpoints, stepping, viewing and changing variables, and expression evaluation.
+- Logcat: available as a browser page and a floating window. It reads logs through root, Shizuku or the app's own log channel and accepts Android Studio filter syntax such as `tag:`, `package:mine` and `level:`.
 
-### Terminal and Linux environments
+### Terminal and script projects
 
 - The built-in terminal offers the system shell, a Termux environment, and Ubuntu, Debian and Arch Linux, without root.
-- Tapping Run in a script project runs it in the environment you choose and installs missing dependencies first.
+- Python, Node.js, Go, Rust, PHP and Dart / Flutter projects open directly. Tapping Run runs them in the environment you choose and installs missing dependencies first.
+- After starting a development server such as Vite, Flutter Web or PHP, you can open a preview of the page in the editor.
 
 ### AI assistant
 
-- Connects to OpenAI-compatible, OpenAI Responses, Anthropic and Gemini APIs. You provide the endpoint and key.
+- Connects to OpenAI-compatible, OpenAI Responses, Anthropic and Gemini APIs. You provide the endpoint and key. Several model configurations can be saved and used in turn, or as a fallback when one fails.
 - Reads, searches and edits the current project. Edits are shown as a diff first and can be undone; writing files and running commands ask for permission by default.
-- Supports skills, remote MCP servers, subagents and long-term memory. AIDE+ can also act as a local MCP server for clients such as Claude Code and Codex.
+- Supports image and document attachments, skills, remote MCP servers, subagents and long-term memory. Conversations can be exported. AIDE+ can also act as a local MCP server for clients such as Claude Code and Codex.
 
 ### Plugins and tools
 
 - Plugins are written in Java or Lua and can add project templates, build steps, previews, language support, editor actions and AI tools.
-- Official plugins include the language servers, App Bundle, libGDX preview, radare2, PDF / SQLite / audio and video previews, and app protection tools such as StringFog, BlackObfuscator, DexVMP and DPT Shell.
-- Other tools: Git, APK analysis, decompiling, resource and translation management, an icon library and Java-to-Kotlin conversion.
+- Official plugins include the language servers, App Bundle, Python for Android, libGDX preview, Mermaid, radare2, the Vineflower decompiler, PDF / SQLite / audio and video previews, SSH and SFTP, and app protection tools such as StringFog, BlackObfuscator, DexVMP and DPT Shell.
+- Other tools: Git, APK analysis, split APK merging, decompiling, resource and translation management, an icon library, Material color schemes and Java-to-Kotlin conversion, plus interactive courses for Java, JavaScript, web and Android.
 
 Interface languages: Simplified Chinese, English, German, Portuguese and Brazilian Portuguese.
+
+### In the next version
+
+These are finished but not in a released package yet:
+
+- Deleted files and projects can be restored, for 7 days from Recently deleted. Edits that were not saved before the app closed come back when you open the file again.
+- A find bar above the editor, and project-wide replace with a preview before anything is written.
+- Backup and restore for settings, shortcuts, themes and AI configuration.
+- A Kotlin console project template, and change signature, extract method and inline variable for Kotlin.
+- Log injection: adds logging to an app so that the people using it can send you the log as a file.
+- On tablets, the file panel and the AI assistant stay docked beside the editor.
 
 ## Related repositories
 

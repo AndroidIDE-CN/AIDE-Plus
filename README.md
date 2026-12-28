@@ -29,18 +29,23 @@ AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，直接运行在手机�
 
 ## 界面预览
 
-| 从模板新建项目 | 编辑 Java 代码 | 预览并添加图标 |
+| 首页与最近项目 | 从模板新建项目 | 编辑代码 |
 |:---:|:---:|:---:|
-| <a href="assets/screenshots/templates.png"><img src="assets/screenshots/templates.png" width="240" alt="按类别浏览或搜索 Android 项目模板"></a> | <a href="assets/screenshots/editor.png"><img src="assets/screenshots/editor.png" width="240" alt="深色编辑器中的语法高亮和缩进参考线"></a> | <a href="assets/screenshots/icons.png"><img src="assets/screenshots/icons.png" width="240" alt="在图标库搜索 home，预览 Material Symbols 并添加到项目"></a> |
+| <a href="assets/screenshots/home.png"><img src="assets/screenshots/home.png" width="240" alt="首页与最近项目"></a> | <a href="assets/screenshots/templates.png"><img src="assets/screenshots/templates.png" width="240" alt="从模板新建项目"></a> | <a href="assets/screenshots/editor.png"><img src="assets/screenshots/editor.png" width="240" alt="编辑代码"></a> |
+
+| 预览布局 | 可视化布局设计器 | 内置终端 |
+|:---:|:---:|:---:|
+| <a href="assets/screenshots/preview.png"><img src="assets/screenshots/preview.png" width="240" alt="预览布局"></a> | <a href="assets/screenshots/designer.png"><img src="assets/screenshots/designer.png" width="240" alt="可视化布局设计器"></a> | <a href="assets/screenshots/terminal.png"><img src="assets/screenshots/terminal.png" width="240" alt="内置终端"></a> |
+
+| 插件仓库 | 工具链管理 | 图标库 |
+|:---:|:---:|:---:|
+| <a href="assets/screenshots/plugins.png"><img src="assets/screenshots/plugins.png" width="240" alt="插件仓库"></a> | <a href="assets/screenshots/toolchain.png"><img src="assets/screenshots/toolchain.png" width="240" alt="工具链管理"></a> | <a href="assets/screenshots/icons.png"><img src="assets/screenshots/icons.png" width="240" alt="图标库"></a> |
 
 点图可查看原图，界面可能随版本变化。
 
-<details>
-<summary>平板横屏：代码编辑器与快捷工具栏</summary>
+平板横屏：
 
-![平板横屏编辑 WeatherNotes.java，顶部显示搜索和导航工具](assets/screenshots/tablet.png)
-
-</details>
+![平板横屏的编辑界面](assets/screenshots/tablet.png)
 
 **处理项目图片**：在文件列表中点开图片即可预览。若错误列表提示图片后缀与内容不符，可以改后缀保留原图，也可以在支持转换时保留文件名、重新编码图片。改后缀后，记得更新代码或网页里写死的文件名。
 
@@ -74,14 +79,16 @@ AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，直接运行在手机�
 ### 编辑与预览
 
 - 语法高亮、代码折叠、粘性滚动、括号配对、书签、本地历史和软换行，几十 MB 的文件也能打开。
-- 符号栏、快捷工具栏和快捷键都可以自定义。
-- 布局 XML 可以实时预览，也可以用可视化设计器编辑；Jetpack Compose、Markdown、HTML 和矢量图可以直接预览。
-- 在平板等大屏上，代码与预览可以左右分屏。
+- 编辑区上方的快捷工具栏、符号栏和快捷键都可以自定义；接上实体键盘可以用常见的编辑快捷键。
+- 智能缩进：Python、Lua、Go、Rust、TypeScript、Shell 等按各自的语法换行缩进，也可以用 Ruff、Prettier、StyLua 等外部工具格式化。
+- 布局 XML 可以实时预览，也可以用可视化设计器编辑；Jetpack Compose、SwiftUI、Markdown、HTML 和矢量图也有预览，点编辑器右上角的图标在代码与预览之间切换。
+- 平板等大屏会按窗口尺寸重排界面，代码与预览可以左右分屏。
 
 ### 代码分析
 
-- Java 与 Kotlin：补全、实时错误、快速修复、参数提示和格式化。
-- 跳转、查找用法和重命名在 Java 与 Kotlin 之间互通；还有查找实现、调用层次、移动类、修改签名、内联方法等。
+- Java 与 Kotlin：补全、实时错误、快速修复、参数提示、内联提示和格式化。
+- 跳转、查找用法和重命名在 Java 与 Kotlin 之间互通；还有查找实现、调用层次、类型层次、移动类、修改签名、内联方法等。
+- “搜索与跳转”可以按名称找文件、类和符号，也能搜索项目里的文字。
 - XML、Gradle、AIDL、CMake、C/C++ 也有补全、错误检查或跳转。
 - Python、TypeScript / JavaScript、Go、Rust、PHP、Dart / Flutter、Swift、Lua 的语言服务由官方插件提供。
 
@@ -89,35 +96,48 @@ AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，直接运行在手机�
 
 - 读取 Groovy 与 Kotlin DSL 的 Gradle 项目，支持版本目录、多模块、构建变体、Maven 依赖和依赖树。
 - 使用 aapt2 与 D8 / R8，支持 Java / Kotlin 混编、KSP、注解处理器、ViewBinding、DataBinding、Jetpack Compose 和核心库脱糖。
-- 支持 CMake 与 ndk-build；NDK（r17 至 r31）、CMake、SDK 构建工具和 LLVM 可在工具链管理里下载。
+- 支持 CMake 与 ndk-build；NDK（r17 至 r31，另有 OLLVM 插件）、CMake、SDK 构建工具和 LLVM 可在工具链管理里下载。
 - 可以生成 APK、AAR 和 JAR，安装 Android App Bundle 插件后还能生成 AAB。
+- 构建切到后台也会继续，通知栏显示进度；各种下载集中在下载管理里，可以暂停、继续和重试。
 
 > [!NOTE]
 > AIDE+ 用自己的构建流程编译 Gradle 项目，不运行 Gradle 插件，遇到不会执行的插件会提示。需要完整的 Gradle 时，可以改为在内置的 Linux 环境里执行 Gradle 任务。
 
 ### 调试与日志
 
-- 断点调试：Android 9 及以上可以调试任意可调试变体，支持条件断点、异常断点、单步、查看和修改变量、计算表达式。
-- LogCat：有浏览器页和悬浮窗两种形式，可经 root、Shizuku 或应用自身的日志通道读取，支持 Android Studio 的筛选写法。
+- 断点调试：Android 9 及以上可以调试任意可调试变体，Java 与 Kotlin 都行，支持条件断点、异常断点、单步、查看和修改变量、计算表达式。
+- LogCat：有浏览器页和悬浮窗两种形式，可经 root、Shizuku 或应用自身的日志通道读取，支持 Android Studio 的筛选写法，如 `tag:`、`package:mine`、`level:`。
 
-### 终端与 Linux 环境
+### 终端与脚本项目
 
 - 内置终端可以使用系统 Shell、Termux 环境，以及 Ubuntu、Debian、Arch Linux，不需要 root。
-- 脚本项目点运行就会在所选环境里执行，缺少依赖时先安装。
+- Python、Node.js、Go、Rust、PHP、Dart / Flutter 项目可以直接打开，点运行就会在所选环境里执行，缺少依赖时先安装。
+- 运行 Vite、Flutter Web、PHP 等开发服务器后，可以在编辑器里打开网页预览。
 
 ### AI 助手
 
-- 可接入 OpenAI 兼容、OpenAI Responses、Anthropic 和 Gemini 接口，需要自备接口地址和密钥。
+- 可接入 OpenAI 兼容、OpenAI Responses、Anthropic 和 Gemini 接口，需要自备接口地址和密钥。可以保存多份模型配置，轮流使用或在失败时自动换下一个。
 - 能读取、搜索和修改当前项目，修改前显示差异，改动可以撤回；写入和执行命令默认先征得同意。
-- 支持技能、远程 MCP、子代理和长期记忆。AIDE+ 也可以作为本机 MCP 服务，供 Claude Code、Codex 等客户端使用。
+- 支持图片与文档附件、技能、远程 MCP、子代理和长期记忆，对话可以导出。AIDE+ 也可以作为本机 MCP 服务，供 Claude Code、Codex 等客户端使用。
 
 ### 插件与工具
 
 - 支持用 Java 或 Lua 编写插件，可以添加项目模板、构建步骤、预览、语言支持、编辑器动作和 AI 工具。
-- 官方插件包括各语言的语言服务、App Bundle、libGDX 预览、radare2、PDF / SQLite / 音视频预览，以及 StringFog、BlackObfuscator、DexVMP、DPT Shell 等应用保护工具。
-- 另有 Git 管理、APK 分析、反编译、资源与多语言管理、图标库、Java 转 Kotlin 等工具。
+- 官方插件包括各语言的语言服务、App Bundle、Python for Android、libGDX 预览、Mermaid、radare2、Vineflower 反编译、PDF / SQLite / 音视频预览、SSH 与 SFTP，以及 StringFog、BlackObfuscator、DexVMP、DPT Shell 等应用保护工具。
+- 另有 Git 管理、APK 分析、分包合并、反编译、资源与多语言管理、图标库、Material 配色、Java 转 Kotlin 等工具，以及 Java、JavaScript、网页与 Android 的交互式课程。
 
 界面语言：简体中文、English、Deutsch、Português、Português (Brasil)。
+
+### 下个版本
+
+下面这些已经做好，还没有随安装包发布：
+
+- 误删的文件和项目可以撤销，7 天内能在“最近删除”里找回；没保存就退出的修改，下次打开文件时会恢复。
+- 编辑区上方的查找栏，以及先预览再写入的“在项目内替换”。
+- 设置、快捷键、主题与 AI 配置的备份与恢复。
+- Kotlin 控制台项目模板，Kotlin 的修改签名、提取方法和内联变量。
+- 注入日志：给应用加上日志记录，使用者可以把日志以文件发给你。
+- 平板上文件面板与 AI 助手固定显示在编辑区旁边。
 
 ## 相关仓库
 
