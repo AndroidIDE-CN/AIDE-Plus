@@ -82,12 +82,14 @@ On first start, a setup guide asks for permissions and installs the build tools.
 - The quick toolbar above the editor, the symbol bar and keyboard shortcuts are customizable. Common editing shortcuts work with a hardware keyboard.
 - Smart indentation follows the syntax of Python, Lua, Go, Rust, TypeScript, shell and other languages. External tools such as Ruff, Prettier and StyLua can format code.
 - Layout XML has a live preview and a visual designer. Jetpack Compose, SwiftUI, Markdown, HTML and vector drawables have previews too. The icons at the top right of the editor switch between code and preview.
-- On tablets and other large screens the interface adapts to the window size, and code and preview can be shown side by side.
+- A find bar sits above the editor, and project-wide replace lists every change before anything is written.
+- Deleted files and projects can be restored, for 7 days from Recently deleted. Edits that were not saved before the app closed come back when you open the file again.
+- On tablets and other large screens the interface adapts to the window size: the file panel and the AI assistant stay docked beside the editor, and code and preview can be shown side by side.
 
 ### Code intelligence
 
 - Java and Kotlin: completion, live errors, quick fixes, parameter info, inlay hints and formatting.
-- Navigation, find usages and rename work across Java and Kotlin. Find implementations, call hierarchy, type hierarchy, move class, change signature and inline method are also available.
+- Navigation, find usages and rename work across Java and Kotlin. Find implementations, call hierarchy, type hierarchy, move class, change signature, extract method and inline are also available.
 - Search and Go to finds files, classes and symbols by name, and text in the project.
 - Completion, error checking or navigation for XML, Gradle, AIDL, CMake and C/C++.
 - Official plugins add language servers for Python, TypeScript / JavaScript, Go, Rust, PHP, Dart / Flutter, Swift and Lua.
@@ -110,8 +112,10 @@ On first start, a setup guide asks for permissions and installs the build tools.
 
 ### Terminal and script projects
 
-- The built-in terminal offers the system shell, a Termux environment, and Ubuntu, Debian and Arch Linux, without root.
+- The built-in terminal offers the system shell, and Ubuntu, Debian and Arch Linux, without root.
+- With the SSH plugin, you can connect to other environments on the device, such as Termux, and use their terminal, builds and language servers.
 - Python, Node.js, Go, Rust, PHP and Dart / Flutter projects open directly. Tapping Run runs them in the environment you choose and installs missing dependencies first.
+- Create a Kotlin console project and tap Run to type input and read output in the terminal.
 - After starting a development server such as Vite, Flutter Web or PHP, you can open a preview of the page in the editor.
 
 ### AI assistant
@@ -123,21 +127,12 @@ On first start, a setup guide asks for permissions and installs the build tools.
 ### Plugins and tools
 
 - Plugins are written in Java or Lua and can add project templates, build steps, previews, language support, editor actions and AI tools.
-- Official plugins include the language servers, App Bundle, Python for Android, libGDX preview, Mermaid, radare2, the Vineflower decompiler, PDF / SQLite / audio and video previews, SSH and SFTP, and app protection tools such as StringFog, BlackObfuscator, DexVMP and DPT Shell.
+- Official plugins include the language servers, App Bundle, Python for Android, libGDX preview, Mermaid, radare2, the Vineflower decompiler, PDF / SQLite / audio and video previews, SSH Shell, and app protection tools such as StringFog, BlackObfuscator, DexVMP and DPT Shell.
 - Other tools: Git, APK analysis, split APK merging, decompiling, resource and translation management, an icon library, Material color schemes and Java-to-Kotlin conversion, plus interactive courses for Java, JavaScript, web and Android.
+- Log injection: adds logging to an app so that the people using it can send you the log as a file.
+- Settings, shortcuts, themes and AI configuration can be backed up and restored.
 
 Interface languages: Simplified Chinese, English, German, Portuguese and Brazilian Portuguese.
-
-### In the next version
-
-These are finished but not in a released package yet:
-
-- Deleted files and projects can be restored, for 7 days from Recently deleted. Edits that were not saved before the app closed come back when you open the file again.
-- A find bar above the editor, and project-wide replace with a preview before anything is written.
-- Backup and restore for settings, shortcuts, themes and AI configuration.
-- A Kotlin console project template, and change signature, extract method and inline variable for Kotlin.
-- Log injection: adds logging to an app so that the people using it can send you the log as a file.
-- On tablets, the file panel and the AI assistant stay docked beside the editor.
 
 ## Related repositories
 
@@ -152,7 +147,7 @@ These are finished but not in a released package yet:
 
 - Report problems and suggestions in [Issues](https://github.com/AndroidIDE-CN/AIDE-Plus/issues). Include the AIDE+ version, device model, Android version and steps to reproduce.
 - Use [Discussions](https://github.com/AndroidIDE-CN/AIDE-Plus/discussions) for questions about using the app.
-- QQ groups: 487145957, 1002980489 ([join link](https://qm.qq.com/q/W0WJq5qne2))
+- QQ group: 487145957 ([join link](https://qm.qq.com/q/W0WJq5qne2))
 - [QQ channel](https://pd.qq.com/s/auq589py2)
 
 ## About the source code

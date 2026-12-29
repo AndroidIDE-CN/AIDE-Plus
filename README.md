@@ -82,12 +82,14 @@ AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，直接运行在手机�
 - 编辑区上方的快捷工具栏、符号栏和快捷键都可以自定义；接上实体键盘可以用常见的编辑快捷键。
 - 智能缩进：Python、Lua、Go、Rust、TypeScript、Shell 等按各自的语法换行缩进，也可以用 Ruff、Prettier、StyLua 等外部工具格式化。
 - 布局 XML 可以实时预览，也可以用可视化设计器编辑；Jetpack Compose、SwiftUI、Markdown、HTML 和矢量图也有预览，点编辑器右上角的图标在代码与预览之间切换。
-- 平板等大屏会按窗口尺寸重排界面，代码与预览可以左右分屏。
+- 编辑区上方有查找栏；“在项目内替换”会先列出改动，确认后再写入。
+- 误删的文件和项目可以撤销，7 天内能在“最近删除”里找回；没保存就退出的修改，下次打开文件时会恢复。
+- 平板等大屏会按窗口尺寸重排界面：文件面板与 AI 助手固定显示在编辑区旁边，代码与预览可以左右分屏。
 
 ### 代码分析
 
 - Java 与 Kotlin：补全、实时错误、快速修复、参数提示、内联提示和格式化。
-- 跳转、查找用法和重命名在 Java 与 Kotlin 之间互通；还有查找实现、调用层次、类型层次、移动类、修改签名、内联方法等。
+- 跳转、查找用法和重命名在 Java 与 Kotlin 之间互通；还有查找实现、调用层次、类型层次、移动类、修改签名、提取方法、内联等。
 - “搜索与跳转”可以按名称找文件、类和符号，也能搜索项目里的文字。
 - XML、Gradle、AIDL、CMake、C/C++ 也有补全、错误检查或跳转。
 - Python、TypeScript / JavaScript、Go、Rust、PHP、Dart / Flutter、Swift、Lua 的语言服务由官方插件提供。
@@ -110,8 +112,10 @@ AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，直接运行在手机�
 
 ### 终端与脚本项目
 
-- 内置终端可以使用系统 Shell、Termux 环境，以及 Ubuntu、Debian、Arch Linux，不需要 root。
+- 内置终端可以使用系统 Shell，以及 Ubuntu、Debian、Arch Linux，不需要 root。
+- 安装 SSH 插件后，可以连接本机上的 Termux 等外部环境，用它们的终端、构建和语言服务器。
 - Python、Node.js、Go、Rust、PHP、Dart / Flutter 项目可以直接打开，点运行就会在所选环境里执行，缺少依赖时先安装。
+- 新建 Kotlin 控制台项目，点运行就能在终端里输入和查看输出。
 - 运行 Vite、Flutter Web、PHP 等开发服务器后，可以在编辑器里打开网页预览。
 
 ### AI 助手
@@ -123,21 +127,12 @@ AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，直接运行在手机�
 ### 插件与工具
 
 - 支持用 Java 或 Lua 编写插件，可以添加项目模板、构建步骤、预览、语言支持、编辑器动作和 AI 工具。
-- 官方插件包括各语言的语言服务、App Bundle、Python for Android、libGDX 预览、Mermaid、radare2、Vineflower 反编译、PDF / SQLite / 音视频预览、SSH 与 SFTP，以及 StringFog、BlackObfuscator、DexVMP、DPT Shell 等应用保护工具。
+- 官方插件包括各语言的语言服务、App Bundle、Python for Android、libGDX 预览、Mermaid、radare2、Vineflower 反编译、PDF / SQLite / 音视频预览、SSH Shell，以及 StringFog、BlackObfuscator、DexVMP、DPT Shell 等应用保护工具。
 - 另有 Git 管理、APK 分析、分包合并、反编译、资源与多语言管理、图标库、Material 配色、Java 转 Kotlin 等工具，以及 Java、JavaScript、网页与 Android 的交互式课程。
+- 注入日志：给应用加上日志记录，使用者可以把日志以文件发给你。
+- 设置、快捷键、主题与 AI 配置可以备份与恢复。
 
 界面语言：简体中文、English、Deutsch、Português、Português (Brasil)。
-
-### 下个版本
-
-下面这些已经做好，还没有随安装包发布：
-
-- 误删的文件和项目可以撤销，7 天内能在“最近删除”里找回；没保存就退出的修改，下次打开文件时会恢复。
-- 编辑区上方的查找栏，以及先预览再写入的“在项目内替换”。
-- 设置、快捷键、主题与 AI 配置的备份与恢复。
-- Kotlin 控制台项目模板，Kotlin 的修改签名、提取方法和内联变量。
-- 注入日志：给应用加上日志记录，使用者可以把日志以文件发给你。
-- 平板上文件面板与 AI 助手固定显示在编辑区旁边。
 
 ## 相关仓库
 
@@ -152,7 +147,7 @@ AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，直接运行在手机�
 
 - 问题和建议请提交到 [Issues](https://github.com/AndroidIDE-CN/AIDE-Plus/issues)，并写明 AIDE+ 版本、设备型号、Android 版本和复现步骤。
 - 使用上的讨论可以到 [Discussions](https://github.com/AndroidIDE-CN/AIDE-Plus/discussions)。
-- QQ 群：487145957、1002980489（[加群链接](https://qm.qq.com/q/W0WJq5qne2)）
+- QQ 群：487145957（[加群链接](https://qm.qq.com/q/W0WJq5qne2)）
 - [QQ 频道](https://pd.qq.com/s/auq589py2)
 
 ## 关于源代码
