@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用说明 / README
+    url: https://github.com/AndroidIDE-CN/AIDE-Plus#readme
+    about: 查看 AIDE+ 简介、下载安装说明、主要功能与相关仓库 / Read the AIDE+ overview, installation guide, features, and related repositories
+  - name: 使用文档 / Documentation
+    url: https://androidide-cn.github.io/plus.androidide.cn/
+    about: 查阅 AIDE+ 在线使用文档 / Browse the online AIDE+ user documentation
+  - name: 插件仓库 / Plugins
+    url: https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins
+    about: 查看官方与社区插件、插件开发文档和示例 / Explore official and community plugins, plugin development docs, and examples
+  - name: 使用讨论 / Discussions
+    url: https://github.com/AndroidIDE-CN/AIDE-Plus/discussions
+    about: 使用上的疑问、经验分享与交流请前往 Discussions / Ask usage questions and discuss with the community in Discussions

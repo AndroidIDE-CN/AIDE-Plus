@@ -1,0 +1,148 @@
+name: 问题反馈 / Bug report
+description: 反馈 AIDE+ 的崩溃、异常或构建失败等问题 / Report a crash, bug, or build failure in AIDE+
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题！请按要求完整填写以下信息，有助于更快定位与修复问题。
+
+        Thanks for reporting a bug! Please fill in the details below so we can reproduce and fix it faster.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认 / Pre-submission checklist
+      description: 提交前请逐项确认 / Please confirm each item before submitting
+      options:
+        - label: 我已使用最新版本的 AIDE+ 复现该问题 / I have reproduced this issue with the latest version of AIDE+
+          required: true
+        - label: 我已搜索过现有 Issues，确认没有重复提交 / I have searched existing issues and confirmed this is not a duplicate
+          required: true
+        - label: 本次 Issue 只写一个问题 / This issue reports only one problem
+          required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型 / Category
+      description: 请选择最符合该问题的分类 / Select the category that best matches this issue
+      options:
+        - 构建/打包 / Build & Packaging
+        - 编辑器/代码补全 / Editor & Code Completion
+        - Gradle/依赖 / Gradle & Dependencies
+        - 插件 / Plugins
+        - 终端/容器环境 / Terminal & Container
+        - AI 助手 / AI Assistant
+        - 界面 / UI
+        - 安装/更新 / Installation & Updates
+        - 其他 / Other
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: AIDE+ 版本 / AIDE+ version
+      description: 请在「设置 → 关于」中查看完整版本号 / Check the full version in Settings → About
+      placeholder: "2.3.5.8-alpha9"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: package_variant
+    attributes:
+      label: 安装包 / Package variant
+      description: 请选择你使用的安装包版本 / Select the package variant you are using
+      options:
+        - 正式 aide (io.github.zeroaicy.aide) / Release (aide)
+        - beta (io.github.zeroaicy.aide.beta) / Beta
+        - aide1 (io.github.zeroaicy.aide1) / Side-by-side (aide1)
+        - 电脑版 / Desktop
+    validations:
+      required: true
+
+  - type: input
+    id: device_info
+    attributes:
+      label: 手机型号、Android 版本与系统 / Device model, Android version & OS
+      description: 请填写手机/平板型号、Android 版本与系统（电脑版请填写操作系统版本） / Provide your device model, Android version, and OS/ROM (or desktop OS for the Desktop build)
+      placeholder: "Redmi Note 11T Pro / Android 12 / MIUI 13"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 请按顺序写出稳定复现该问题的操作步骤 / List the steps to reproduce this issue in order
+      value: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: 期望结果 / Expected behavior
+      description: 请描述正常情况下应该出现的结果 / Describe what you expected to happen
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: 实际结果 / Actual behavior
+      description: 请描述实际发生的现象或异常表现 / Describe what actually happened
+    validations:
+      required: true
+
+  - type: textarea
+    id: error_output
+    attributes:
+      label: 完整报错文字 / Full error text
+      description: 如有报错信息或异常堆栈，请粘贴完整文字，不要用截图代替 / If there is an error message or stack trace, please paste the full text instead of screenshots
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / Logs
+      description: |
+        请在 AIDE+ 里通过菜单「分享AIDE+日志」导出日志，得到 ShareLogs.zip 后直接拖进此输入框；若无法提供请写明原因。
+        注意：日志中可能包含项目路径与文件名，如介意请先自行检查后再上传。
+
+        Export logs in AIDE+ via the "分享AIDE+日志" menu item to get ShareLogs.zip, then drag and drop it into this box; if you cannot provide logs, please explain why.
+        Note: Logs may contain project paths and file names. Please inspect them first if you have privacy concerns.
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或录屏 / Screenshots or screen recordings
+      description: "如能提供有助于理解问题的截图或录屏，可直接拖入此输入框（选填） / Optional: drag and drop screenshots or screen recordings if helpful"
+    validations:
+      required: false
+
+  - type: textarea
+    id: sample_project
+    attributes:
+      label: 示例工程 / Sample project
+      description: "如能提供最小复现示例工程，可在此贴出仓库链接或拖入压缩包（选填） / Optional: share a repository link or attach a minimal reproducible project archive"
+    validations:
+      required: false
+
+  - type: input
+    id: plugin_info
+    attributes:
+      label: 插件名与版本 / Plugin name and version
+      description: "若问题与插件相关，请填写对应插件的名称与版本号（选填） / Optional: if this issue involves a plugin, enter its name and version"
+    validations:
+      required: false

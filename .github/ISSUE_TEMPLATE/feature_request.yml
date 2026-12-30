@@ -1,0 +1,36 @@
+name: 功能建议 / Feature request
+description: 提出新功能想法或现有功能的改进建议 / Suggest a new feature or an improvement to AIDE+
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出功能建议！请清晰描述使用场景与期望效果，便于评估与讨论。
+
+        Feature suggestions are welcome! Please describe your use case and expected behavior clearly.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题 / What problem would you like to solve?
+      description: 请描述你当前遇到的使用痛点、具体场景或现有功能的不足 / Describe the pain point, use case, or limitation you are encountering
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望怎样实现或改进 / How would you like it to work?
+      description: 请说明你期望的功能表现、交互方式或改进方案 / Describe the expected behavior, workflow, or improvement you have in mind
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考 / References
+      description: "可补充其他工具的类似功能、截图、文档链接或其他参考信息（选填） / Optional: similar features in other tools, screenshots, links, or additional context"
+    validations:
+      required: false
