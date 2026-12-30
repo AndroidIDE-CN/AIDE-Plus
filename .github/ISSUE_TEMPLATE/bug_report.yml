@@ -118,7 +118,7 @@ body:
         请在 AIDE+ 里通过菜单「分享AIDE+日志」导出日志，得到 ShareLogs.zip 后直接拖进此输入框；若无法提供请写明原因。
         注意：日志中可能包含项目路径与文件名，如介意请先自行检查后再上传。
 
-        Export logs in AIDE+ via the "分享AIDE+日志" menu item to get ShareLogs.zip, then drag and drop it into this box; if you cannot provide logs, please explain why.
+        Export logs in AIDE+ via the "Share AIDE+ Logs" menu item to get ShareLogs.zip, then drag and drop it into this box; if you cannot provide logs, please explain why.
         Note: Logs may contain project paths and file names. Please inspect them first if you have privacy concerns.
     validations:
       required: true
